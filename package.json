@@ -1,0 +1,24 @@
+{
+  "name": "@xyzhhhh2077/dsh-trinity",
+  "description": "Dispatch individual DSH roles or coordinate a staged model team with live progress and checkpoint recovery.",
+  "repository": {"type":"git","url":"git+https://github.com/xyzhhhh2077/dsh-trinity.git"},
+  "license": "UNLICENSED",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "engines": { "dsh": "0.3.0-rc.2 || ^0.3.0-rc.3" },
+  "exports": { ".": "./index.js", "./client":"./client.js", "./locale/*.json": "./locale/*.json", "./icon": "./icon.svg" },
+  "files": ["index.js", "client.js", "mobile.js", "routes.js", "flow.js", "activity.js", "diagnostics.js", "preferences.js", "locale/*.json", "icon.svg", "cordis.patch.yml", "README.md"],
+  "dshGo": {
+    "v": 1, "title": "Trinity", "icon": "team",
+    "contributes": {
+      "composer.actions": [{"id":"open-trinity","label":"Trinity","icon":"team","effect":{"type":"open","page":"panel:trinity"}}],
+      "composer.strip": [{"id":"activity","icon":"workflow","panel":"trinity"}],
+      "panels": [{"id":"trinity","title":"Trinity","icon":"team","placement":["session.tab","chat.panel"],"presentation":"sheet"}]
+    }
+  },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "platform":"web", "immediately":true, "inject":["@deepseek-ai/dsh-client-ui-conversation"] }
+  }
+}

@@ -1,0 +1,4 @@
+- insert:
+    - id: local-trinity
+      name: '@xyzhhhh2077/dsh-trinity'
+      config: {}
